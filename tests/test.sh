@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# pytest is baked into the environment image (environment/Dockerfile).
-pytest /tests/test_outputs.py -rA
+# pytest and pytest-json-ctrf are baked into the environment image.
+pytest /tests/test_outputs.py -rA --ctrf /app/ctrf.json
 
 if [ $? -eq 0 ]; then
   echo 1 > /app/reward.txt
